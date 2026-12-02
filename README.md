@@ -113,9 +113,22 @@ See **[Scripting basics](https://scadora.app/docs/scripts/)**, the **[API refere
 
 ## Good to know
 
-- Traffic between the server and clients is **not encrypted** yet: use Scadora on an isolated plant network.
+- Traffic between the server and its clients is encrypted with TLS; still, keep the server on a plant network, not open to the internet. See [Security](https://scadora.app/docs/security/).
 - Scadora is not meant for emergency protection or safety functions; those belong in the PLC.
 - It is a young product under active development, so test it on a bench before commissioning.
+
+## All Scadora repositories
+
+Free tools for commissioning and testing, each with its own downloads and issues:
+
+| | What it is |
+| --- | --- |
+| **[Scadora](https://github.com/AnatoliiRavkov/scadora-releases)** (this one) | Free SCADA and HMI for Windows: screen editor, PLC drivers, alarms, trends, web HMI |
+| **[Modbus Tools](https://github.com/AnatoliiRavkov/modbus-tools)** | Modbus master: poll and write devices over TCP, RTU and ASCII |
+| **[Modbus Simulator](https://github.com/AnatoliiRavkov/modbus-simulator)** | Modbus slave simulator: test a SCADA or a master without hardware |
+| **[Industrial OPC Bridge](https://github.com/AnatoliiRavkov/industrial-opc-bridge)** | OPC UA server for Modbus, Siemens S7, Omron, Mitsubishi, IEC 104, M-Bus and DLMS devices |
+
+All tools: **[scadora.app/tools](https://scadora.app/tools/)**.
 
 ## Feedback
 
@@ -136,6 +149,7 @@ Scadora is free of charge for any use, including commercial. The source code is 
 - **Что умеет:** Siemens S7, Modbus TCP, Melsec, OPC UA и симулятор; импорт тегов из TIA Portal без Excel; 312 промышленных символов; анимации, джины, алармы, тренды; скрипты JavaScript на экранах и на сервере; веб-HMI для браузера и телефона; свои пользователи и роли без домена Windows; обновление из программы с вашего согласия.
 - **Требования:** Windows 10, 11 или Server 2016 и новее, 64 бита; .NET ставить не нужно.
 - **Быстрый старт:** установите с демо-проектом, откройте «Scadora — среда исполнения», нажмите «Пуск», затем «HMI». Пароль первого входа для `admin` — в `%ProgramData%\Scadora\initial-admin-password.txt`.
-- **Важно:** трафик между сервером и клиентами пока не шифруется, используйте изолированную сеть. Аварийные защиты должны выполняться в контроллере.
+- **Важно:** трафик между сервером и клиентами шифруется (TLS), но сервер всё равно держите в сети предприятия, а не в интернете. Аварийные защиты должны выполняться в контроллере.
+- **Бесплатные утилиты:** [Modbus Tools](https://github.com/AnatoliiRavkov/modbus-tools) (Modbus-мастер), [Modbus Simulator](https://github.com/AnatoliiRavkov/modbus-simulator) (симулятор Modbus slave), [Industrial OPC Bridge](https://github.com/AnatoliiRavkov/industrial-opc-bridge) (OPC UA-сервер для ПЛК и счётчиков).
 - **Ошибки и пожелания:** [Issues](https://github.com/AnatoliiRavkov/scadora-releases/issues), можно на русском.
 - **Условия:** [scadora.app/ru/license/](https://scadora.app/ru/license/).
