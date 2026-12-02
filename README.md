@@ -103,6 +103,25 @@ Tags("Line.Count").Write(0);
 
 See **[Scripting basics](https://scadora.app/docs/scripts/)**, the **[API reference](https://scadora.app/docs/script-api/)** and **[examples](https://scadora.app/docs/script-recipes/)**.
 
+## REST API and Python
+
+The server has a REST API for other programs — Python, MES, Excel, Node-RED: tags and values, writing, history, alarms and acknowledgement. A program signs in with an API token that an administrator issues in the editor (*Users and roles → API tokens…*); it gets the permissions of its user, and every write goes to the audit log.
+
+```
+pip install scadora
+```
+
+```python
+from scadora import Scadora
+
+scada = Scadora("https://scada-server:5101", token="sct_...", verify="scadora-server.cer")
+print(scada.read("Tank1.Level"))
+scada.write("Tank1.Setpoint", 42.5)
+history = scada.history("Tank1.Level", hours=24)
+```
+
+The [`scadora` package on PyPI](https://pypi.org/project/scadora/) uses only the Python standard library. Details: **[REST API and Python](https://scadora.app/docs/rest-api/)**; every server also describes its API at `/api/v1/docs` and `/api/v1/openapi.json`.
+
 ## Documentation
 
 - [What is Scadora](https://scadora.app/docs/intro/) · [Installation](https://scadora.app/docs/install/) · [Quick start](https://scadora.app/docs/quickstart/)
@@ -150,6 +169,7 @@ Scadora is free of charge for any use, including commercial. The source code is 
 - **Требования:** Windows 10, 11 или Server 2016 и новее, 64 бита; .NET ставить не нужно.
 - **Быстрый старт:** установите с демо-проектом, откройте «Scadora — среда исполнения», нажмите «Пуск», затем «HMI». Пароль первого входа для `admin` — в `%ProgramData%\Scadora\initial-admin-password.txt`.
 - **Важно:** трафик между сервером и клиентами шифруется (TLS), но сервер всё равно держите в сети предприятия, а не в интернете. Аварийные защиты должны выполняться в контроллере.
+- **REST API и Python:** теги, запись, архив и алармы для Python, MES, Excel по токену API; пакет `pip install scadora`, описание — [scadora.app/ru/docs/rest-api/](https://scadora.app/ru/docs/rest-api/).
 - **Бесплатные утилиты:** [Modbus Tools](https://github.com/AnatoliiRavkov/modbus-tools) (Modbus-мастер), [Modbus Simulator](https://github.com/AnatoliiRavkov/modbus-simulator) (симулятор Modbus slave), [Industrial OPC Bridge](https://github.com/AnatoliiRavkov/industrial-opc-bridge) (OPC UA-сервер для ПЛК и счётчиков).
 - **Ошибки и пожелания:** [Issues](https://github.com/AnatoliiRavkov/scadora-releases/issues), можно на русском.
 - **Условия:** [scadora.app/ru/license/](https://scadora.app/ru/license/).
